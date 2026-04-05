@@ -1,364 +1,143 @@
-\# Agentic AI Lab
+Agentic AI Lab
 
+Overview
+This repository contains implementations of AI agents as part of the Software Lab on Agentic AI Systems.
+The objective is to understand how agents take input, make decisions, use tools, and perform multi-step reasoning.
 
-
-\## 📌 Overview
-
-
-
-This repository contains implementations of different types of AI agents as part of the Software Lab on Agentic AI Systems.
-
-
-
-The goal of this lab is to understand how agents:
-
-
-
-\* Take input
-
-\* Make decisions
-
-\* Use tools
-
-\* Perform multi-step reasoning
-
-
-
-\---
-
-
-
-\## 🗂️ Folder Structure
-
-
+Folder Structure
 
 agentic-ai-lab
-
 │
-
-├── day1  → Rule-Based Agent
-
-├── day2  → Tool-Based Agent
-
-├── day3  → LLM-Based Agent (Simulated)
-
-├── day4  → Multi-Step Planning Agent
-
+├── day1 → Rule-Based Agent
+├── day2 → Tool-Based Agent
+├── day3 → LLM-Based Agent (Ollama + Simulated)
+├── day4 → Multi-Step Planning Agent
 │
-
 └── README.md
 
+Concepts Covered
 
+Agent Architecture (Input → Decision → Action)
+Rule-based reasoning
+Tool abstraction
+LLM-based decision making
+Offline LLM using Ollama
+Multi-step planning and execution
 
-\---
+How to Run
 
-
-
-\## 🧠 Concepts Covered
-
-
-
-\* Agent Architecture (Input → Decision → Action)
-
-\* Rule-based reasoning
-
-\* Tool abstraction
-
-\* Simulated LLM decision making
-
-\* Task planning and execution
-
-
-
-\---
-
-
-
-\## 🚀 How to Run
-
-
-
-Run the following commands from the root directory:
-
-
+Run from project root:
 
 python day1/agent.py
-
 python day2/agent.py
+python day3/agent_ollama.py
+python day4/agent_ollama.py
 
-python day3/agent.py
+Day 1: Rule-Based Agent
 
-python day4/agent.py
+Objective
+Build a simple agent using rule-based logic.
 
+Features
 
+Greeting
+Date retrieval
+Calculator
+Unknown input handling
 
-\---
+Learning Outcome
 
+Basic agent pipeline
+Rule-based decision making
 
+Day 2: Tool-Based Agent
 
-\## 🟢 Day 1: Rule-Based AI Agent
+Objective
+Extend the agent to use external tools.
 
+Tools Implemented
 
+Calculator
+Weather (mock data)
+Summarizer
+Word count
 
-\### 🎯 Objective
+Features
 
+Modular design using tools.py
+Tool selection logic
+Quoted text handling
 
+Learning Outcome
 
-To build a simple AI agent using rule-based logic.
+Tool abstraction
+Modular programming
 
+Day 3: LLM-Based Agent (Ollama)
 
+Objective
+Use an LLM for intelligent decision making.
 
-\### ⚙️ Approach
+Approach
 
+Local LLM using Ollama (phi3 model)
+Strict prompting for tool selection
+Fallback logic for correctness
 
+Features
 
-The agent follows a simple pipeline:
+Natural language understanding
+Tool selection using LLM
+Word count from quoted text
+LLM-based summarization
 
-Input → Decision → Action
+Learning Outcome
 
+LLM integration
+Prompt engineering
+Hybrid AI systems
 
+Day 4: Multi-Step Planning Agent
 
-\* Input is taken from the user
+Objective
+Build an agent that solves multi-step tasks.
 
-\* Keywords are matched
+Approach
 
-\* Based on keywords, actions are executed
+Task planning using keywords
+Sequential execution
+Intermediate outputs
+Combined result summarization
 
+Features
 
+Multi-action queries
+Step-by-step execution
+Result aggregation
+Deterministic summary
 
-\### 🧠 Features
+Example
+Input:
+find average of 5,10,15 and summarize
 
+Steps:
 
+Extract numbers
+Compute average
+Generate summary
 
-\* Greeting response
+Learning Outcome
 
-\* Date retrieval
+Task decomposition
+Planning-based agents
+Sequential reasoning
 
-\* Basic calculator
+Notes
 
+OpenAI API was attempted but not used due to quota limitations
+Ollama is used for offline LLM execution
+Numerical summaries are handled deterministically to avoid hallucinations
 
-
-\### 📌 Learning Outcome
-
-
-
-\* Understanding basic agent architecture
-
-\* Rule-based decision making
-
-
-
-\---
-
-
-
-\## 🟢 Day 2: Tool-Based AI Agent
-
-
-
-\### 🎯 Objective
-
-
-
-To extend the agent by integrating external tools.
-
-
-
-\### ⚙️ Approach
-
-
-
-The agent selects and executes tools based on user input.
-
-
-
-Tools implemented:
-
-
-
-\* Calculator
-
-\* Weather (mock data with random conditions)
-
-\* Summarizer
-
-\* Word Count
-
-
-
-\### 🧠 Features
-
-
-
-\* Modular design using tools.py
-
-\* Tool selection logic
-
-\* Random weather simulation
-
-\* Default city handling (Nagpur)
-
-
-
-\### 📌 Learning Outcome
-
-
-
-\* Tool abstraction
-
-\* Modular programming
-
-\* Function-based execution
-
-
-
-\---
-
-
-
-\## 🟢 Day 3: LLM-Based Agent (Simulated)
-
-
-
-\### 🎯 Objective
-
-
-
-To simulate an LLM-based decision-making agent.
-
-
-
-\### ⚙️ Approach
-
-
-
-Instead of rule-based logic, the agent uses a simulated LLM function.
-
-
-
-\* The system analyzes user input
-
-\* Decides which tool to use
-
-\* Executes the selected tool
-
-
-
-\### 🧠 Features
-
-
-
-\* Simulated LLM reasoning
-
-\* Flexible input handling
-
-\* Basic natural language understanding
-
-
-
-\### ⚠️ Note
-
-
-
-An attempt was made to use OpenAI API, but due to quota limitations, a simulated LLM was implemented to ensure reliability.
-
-
-
-\### 📌 Learning Outcome
-
-
-
-\* LLM-based decision making
-
-\* Prompt-style reasoning simulation
-
-
-
-\---
-
-
-
-\## 🟢 Day 4: Multi-Step Planning Agent
-
-
-
-\### 🎯 Objective
-
-
-
-To build an agent capable of solving multi-step tasks.
-
-
-
-\### ⚙️ Approach
-
-
-
-The agent performs:
-
-
-
-1\. Task planning
-
-2\. Sequential execution
-
-
-
-\### 🧠 Features
-
-
-
-\* Step-by-step planning
-
-\* Intermediate outputs
-
-\* Supports:
-
-
-
-&#x20; \* Average calculation
-
-&#x20; \* Summarization
-
-&#x20; \* Arithmetic expressions
-
-
-
-\### 📌 Learning Outcome
-
-
-
-\* Task decomposition
-
-\* Sequential reasoning
-
-\* Planning-based agents
-
-
-
-\---
-
-
-
-\## ⚠️ Notes
-
-
-
-\* LLM behavior is simulated in Day 3 to avoid dependency on external APIs.
-
-\* This ensures the system runs reliably without internet or API limits.
-
-
-
-\---
-
-
-
-\## 👨‍💻 Author
-
-
+Author
 
 Shivanand Doddi
-
-
-
